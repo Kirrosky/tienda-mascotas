@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contacto - DracoStore</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/equipo.png">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <div style="font-weight:700">DracoStore</div>
+          <div class="muted" style="font-size:0.9rem">Tu tienda de mascotas</div>
+        </div>
+      </div>
+      <nav role="navigation">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="products.html">Productos</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="contact.html" class="active">Contacto</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="toggle-cart" class="link-like">Carrito (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <h1>Contáctanos</h1>
+    <p>¿Tienes dudas, sugerencias o quieres saber más de nuestros productos y servicios? Escríbenos y te responderemos pronto.</p>
+
+    <!-- Formulario de contacto -->
+    <section class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" class="input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" class="input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" class="input" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Datos de contacto -->
+    <section class="contact-info">
+      <h2>Información de contacto</h2>
+      <ul>
+        <li><strong>Dirección:</strong> Calle 18A #12-09, Pasto, Colombia</li>
+        <li><strong>Teléfono:</strong> +57 315 854 7707</li>
+        <li><strong>Email:</strong> david.moncayo@campusucc.edu.co</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>DracoStore</strong>
+        <p class="muted">Calidad y cuidado para tus mascotas.</p>
+      </div>
+      <div>
+        <p>&copy; 2025 DracoStore. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+  <script>
+    // Captura simple del formulario (puedes reemplazarlo por backend o email API)
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Gracias por contactarnos, responderemos pronto 🐾");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
