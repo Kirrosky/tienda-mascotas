@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog de Consejos y Guías | DracoStore</title>
+  <meta name="description" content="Consejos expertos para el cuidado de mascotas. Guías completas para perros, gatos, aves y peces. Tips de alimentación, salud y bienestar.">
+  <link rel="icon" type="image/png" href="images/equipo.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <div style="font-weight:700">DracoStore</div>
+          <div class="muted" style="font-size:0.9rem">Tu tienda de mascotas</div>
+        </div>
+      </div>
+      <nav role="navigation">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="products.html">Productos</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="toggle-cart" class="link-like">Carrito (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Hero del Blog -->
+    <section class="hero" style="text-align: center; margin-bottom: 3rem;">
+      <h1>Blog de Consejos y Guías</h1>
+      <p style="font-size: 1.2rem; color: var(--muted); max-width: 600px; margin: 0 auto;">
+        Descubre los mejores consejos, guías completas y tips profesionales para el cuidado de tus mascotas
+      </p>
+    </section>
+
+    <!-- Categorías de contenido -->
+    <section class="blog-categories" style="margin-bottom: 3rem;">
+      <h2 style="text-align: center; margin-bottom: 2rem;">Categorías de Contenido</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🍖</div>
+          <div class="feature-title">Alimentación</div>
+          <div class="feature-description">Guías nutricionales y consejos de alimentación para cada tipo de mascota</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏥</div>
+          <div class="feature-title">Salud y Cuidados</div>
+          <div class="feature-description">Prevención, primeros auxilios y cuidados médicos básicos</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎾</div>
+          <div class="feature-title">Entrenamiento</div>
+          <div class="feature-description">Técnicas de adiestramiento y ejercicios para mascotas activas</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏠</div>
+          <div class="feature-title">Hogar y Ambiente</div>
+          <div class="feature-description">Cómo preparar tu hogar y crear el ambiente perfecto</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artículos destacados -->
+    <section class="featured-articles">
+      <h2>Artículos Destacados</h2>
+      <div class="grid">
+        <!-- Guía principal - tamaño completo -->
+        <article class="card" style="grid-column: 1/-1;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+            <div>
+              <img src="images/complete-pet-care.jpg" alt="Guía completa de cuidado de mascotas" 
+                   style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px;"
+                   onerror="this.src='images/Dogo.png'">
+            </div>
+            <div class="card-body">
+              <div style="background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem;">
+                GUÍA COMPLETA
+              </div>
+              <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Manual Completo de Cuidado de Mascotas 2025</h3>
+              <p>La guía más completa que cubre todo lo que necesitas saber sobre el cuidado de perros, gatos, aves y peces. Desde alimentación hasta cuidados médicos básicos.</p>
+              <div style="margin: 1.5rem 0;">
+                <span style="background: rgba(230, 126, 34, 0.1); color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem; margin-right: 0.5rem;">Alimentación</span>
+                <span style="background: rgba(230, 126, 34, 0.1); color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem; margin-right: 0.5rem;">Salud</span>
+                <span style="background: rgba(230, 126, 34, 0.1); color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Ejercicio</span>
+              </div>
+              <a class="btn" href="blog-detail.html" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Leer guía completa</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Guías por tipo de mascota -->
+    <section class="pet-guides" style="margin-top: 3rem;">
+      <h2>Guías por Tipo de Mascota</h2>
+      <div class="grid">
+        <!-- Perros -->
+        <article class="card hover-lift">
+          <img src="images/Dogo.png" alt="Guía para perros" style="width: 100%; height: 250px; object-fit: cover;" onerror="this.src='images/equipo.png'">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="font-size: 1.5rem;">🐕</span>
+              <h3>Guía Completa para Perros</h3>
+            </div>
+            <p>Todo sobre alimentación, ejercicio, adiestramiento y cuidados específicos para tu mejor amigo canino.</p>
+            <div style="margin: 1rem 0;">
+              <span style="background: rgba(45, 156, 106, 0.1); color: var(--success); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">15 min de lectura</span>
+            </div>
+            <a class="btn" href="blog-detail.html">Leer más</a>
+          </div>
+        </article>
+
+        <!-- Gatos -->
+        <article class="card hover-lift">
+          <img src="images/Gato.png" alt="Guía para gatos" style="width: 100%; height: 250px; object-fit: cover;" onerror="this.src='images/equipo.png'">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="font-size: 1.5rem;">🐱</span>
+              <h3>Cuidados Esenciales para Gatos</h3>
+            </div>
+            <p>Alimentación felina, comportamiento, higiene y todo lo necesario para mantener a tu gato saludable y feliz.</p>
+            <div style="margin: 1rem 0;">
+              <span style="background: rgba(45, 156, 106, 0.1); color: var(--success); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">12 min de lectura</span>
+            </div>
+            <a class="btn" href="cat-care.html">Leer más</a>
+          </div>
+        </article>
+
+        <!-- Peces -->
+        <article class="card hover-lift">
+          <img src="images/pez.png" alt="Guía para peces" style="width: 100%; height: 250px; object-fit: cover;" onerror="this.src='images/equipo.png'">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="font-size: 1.5rem;">🐠</span>
+              <h3>Acuarios y Cuidado de Peces</h3>
+            </div>
+            <p>Mantenimiento de acuarios, calidad del agua, alimentación y creación del hábitat perfecto para tus peces.</p>
+            <div style="margin: 1rem 0;">
+              <span style="background: rgba(45, 156, 106, 0.1); color: var(--success); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">10 min de lectura</span>
+            </div>
+            <a class="btn" href="fish-care.html">Leer más</a>
+          </div>
+        </article>
+
+        <!-- Aves -->
+        <article class="card hover-lift">
+          <img src="images/bird-colorful.jpg" alt="Guía para aves" style="width: 100%; height: 250px; object-fit: cover;" onerror="this.src='images/veterinario.png'">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="font-size: 1.5rem;">🦜</span>
+              <h3>Consejos para Aves Domésticas</h3>
+            </div>
+            <p>Alimentación, socialización, cuidado de jaulas y enriquecimiento ambiental para aves felices.</p>
+            <div style="margin: 1rem 0;">
+              <span style="background: rgba(45, 156, 106, 0.1); color: var(--success); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">8 min de lectura</span>
+            </div>
+            <a class="btn" href="bird-care.html">Leer más</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Consejos rápidos -->
+    <section class="quick-tips" style="margin-top: 3rem;">
+      <h2>Tips Rápidos del Día</h2>
+      <div class="grid">
+        <div class="card" style="background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.05));">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <span style="font-size: 2rem;">💧</span>
+            <h4>Hidratación</h4>
+          </div>
+          <p>Cambia el agua de tu mascota diariamente y asegúrate de que siempre tenga acceso a agua fresca y limpia.</p>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, rgba(45, 156, 106, 0.1), rgba(45, 156, 106, 0.05));">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <span style="font-size: 2rem;">🎾</span>
+            <h4>Ejercicio Diario</h4>
+          </div>
+          <p>Los perros necesitan al menos 30 minutos de ejercicio diario. Los gatos prefieren sesiones cortas de juego activo.</p>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(52, 152, 219, 0.05));">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <span style="font-size: 2rem;">✂️</span>
+            <h4>Higiene Regular</h4>
+          </div>
+          <p>Cepilla a tu mascota regularmente para mantener su pelaje saludable y reducir la caída de pelo en casa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos y recursos adicionales -->
+    <section class="additional-resources" style="margin-top: 3rem;">
+      <div class="hero" style="text-align: center;">
+        <h2>Videos y Recursos Adicionales</h2>
+        <p>Complementa tu aprendizaje con contenido visual y recursos descargables</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem;">
+          <div class="service-card">
+            <strong>Videos Tutoriales</strong>
+            <p style="color: var(--muted); margin-top: 0.5rem;">Próximamente disponibles en nuestro canal</p>
+          </div>
+          <div class="service-card">
+            <strong>Guías PDF</strong>
+            <p style="color: var(--muted); margin-top: 0.5rem;">Descarga nuestras guías para consulta offline</p>
+          </div>
+          <div class="service-card">
+            <strong>Newsletter</strong>
+            <p style="color: var(--muted); margin-top: 0.5rem;">Recibe consejos semanales por email</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamada a la acción -->
+    <section class="blog-cta" style="margin: 3rem 0; text-align: center;">
+      <div class="promo-banner">
+        <h2>¿Tienes una pregunta específica?</h2>
+        <p>Nuestro equipo de expertos está listo para ayudarte con consejos personalizados</p>
+        <a href="contact.html" class="btn" style="margin-top: 1rem; font-size: 1.1rem; padding: 0.8rem 2rem;">Consulta gratuita</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>DracoStore</strong>
+        <p class="muted">Tu fuente confiable de conocimiento para el cuidado de mascotas desde 2025.</p>
+        <div style="margin-top: 1rem;">
+          <a href="about.html" style="margin-right: 1rem;">Sobre nosotros</a>
+          <a href="contact.html" style="margin-right: 1rem;">Contacto</a>
+          <a href="products.html">Productos</a>
+        </div>
+      </div>
+      <div class="text-right">
+        <p><strong>Síguenos para más consejos:</strong></p>
+        <p class="muted">david.moncayo@campusucc.edu.co</p>
+        <p class="muted">+57 315 854 7707</p>
+        <p class="muted">Calle 18A #12-09, Pasto, Colombia</p>
+        <p style="margin-top: 1rem;">&copy; 2025 DracoStore. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

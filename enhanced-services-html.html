@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Servicios | DracoStore</title>
+  <meta name="description" content="Encuentra los mejores servicios para tu mascota - DracoStore. Veterinarias, peluquerías, hoteles y más profesionales especializados.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/equipo.png">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <div style="font-weight:700">DracoStore</div>
+          <div class="muted" style="font-size:0.9rem">Tu tienda de mascotas</div>
+        </div>
+      </div>
+      <nav role="navigation">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="products.html">Productos</a></li>
+          <li><a href="services.html" class="active">Servicios</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="toggle-cart" class="link-like">Carrito (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- Panel de administración (solo visible para admin) -->
+    <section class="admin-panel" id="admin-panel" style="display: none;">
+      <h3>Panel de Administración de Servicios</h3>
+      <p class="muted">Usa Alt+A para activar/desactivar el modo administrador</p>
+
+      <h4>Agregar nuevo servicio</h4>
+      <div class="admin-row">
+        <input id="svc-name" class="input" placeholder="Nombre del servicio" required>
+        <input id="svc-contact" class="input" placeholder="Teléfono de contacto" required>
+        <input id="svc-type" class="input" placeholder="Tipo de servicio" required>
+        <input id="svc-notes" class="input" placeholder="Dirección o notas adicionales" required>
+      </div>
+      <div style="margin-top: 1rem;">
+        <button class="btn" onclick="saveService()">Agregar servicio</button>
+        <button class="link-like" onclick="clearServiceForm()" style="margin-left: 1rem;">Limpiar formulario</button>
+      </div>
+
+      <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(45, 156, 106, 0.1); border-radius: 8px;">
+        <h5>Tipos de servicios sugeridos:</h5>
+        <p class="muted" style="font-size: 0.9rem;">
+          Veterinaria, Peluquería, Hotel/Guardería, Entrenamiento, Funeraria, Fotografía, Transporte, Alimentación, Cuidado a domicilio
+        </p>
+      </div>
+    </section>
+
+    <!-- Información de servicios -->
+    <section class="services-intro">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h1>Servicios para tu Mascota</h1>
+        <p class="muted" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+          Encuentra los mejores profesionales y servicios especializados para el cuidado, 
+          bienestar y felicidad de tu compañero peludo.
+        </p>
+      </div>
+
+      <!-- Información importante -->
+      <div class="promo-banner" style="margin-bottom: 2rem;">
+        <h2>¿Necesitas ayuda inmediata?</h2>
+        <p>Contáctanos directamente para recomendaciones personalizadas</p>
+        <div class="promo-code">+57 315 854 7707</div>
+      </div>
+    </section>
+
+    <!-- Lista de servicios -->
+    <section class="services-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Servicios Disponibles</h2>
+        <div id="services-count" class="muted" style="font-size: 0.9rem;"></div>
+      </div>
+
+      <div id="services-list" class="services-grid">
+        <!-- Los servicios se cargan dinámicamente -->
+      </div>
+
+      <div id="no-services" style="display: none; text-align: center; padding: 3rem;">
+        <h3>No hay servicios registrados</h3>
+        <p class="muted">Los servicios aparecerán aquí cuando sean agregados por el administrador</p>
+      </div>
+    </section>
+
+    <!-- Cómo solicitar un servicio -->
+    <section class="how-to-request" style="margin-top: 3rem;">
+      <div class="card" style="padding: 2rem;">
+        <h3>¿Cómo solicitar un servicio?</h3>
+        <div class="features-grid" style="margin-top: 1.5rem;">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="40" height="40" fill="white" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div class="feature-title">1. Contacta directamente</div>
+            <div class="feature-description">Llama o escribe al número de contacto del servicio que necesitas</div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="40" height="40" fill="white" viewBox="0 0 24 24">
+                <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2-7v2H4V4h5V2h6v2h5zm-1 4H5v12h14V8z"/>
+              </svg>
+            </div>
+            <div class="feature-title">2. Agenda tu cita</div>
+            <div class="feature-description">Coordina fecha, hora y detalles específicos del servicio</div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="40" height="40" fill="white" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="feature-title">3. Disfruta el servicio</div>
+            <div class="feature-description">Recibe atención profesional y de calidad para tu mascota</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials" style="margin-top: 3rem;">
+      <h3 style="text-align: center; margin-bottom: 2rem;">Lo que dicen nuestros clientes</h3>
+      <div class="grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Excelente servicio de veterinaria. El Dr. Martínez cuidó a mi perrita con mucho cariño y profesionalismo."
+          </div>
+          <div class="testimonial-author">
+            <img src="images/cliente1.png" alt="Cliente satisfecho" onerror="this.src='images/equipo.png'">
+            <div class="testimonial-author-info">
+              <div class="testimonial-name">María González</div>
+              <div class="testimonial-role">Cliente frecuente</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "La peluquería dejó a mi Golden Retriever hermoso. Personal capacitado e instalaciones muy limpias."
+          </div>
+          <div class="testimonial-author">
+            <img src="images/cliente2.png" alt="Cliente satisfecho" onerror="this.src='images/equipo.png'">
+            <div class="testimonial-author-info">
+              <div class="testimonial-name">Carlos Ramírez</div>
+              <div class="testimonial-role">Dueño de mascotas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="cta-section" style="text-align: center; margin: 3rem 0;">
+      <div class="hero" style="padding: 2rem;">
+        <h3>¿No encuentras el servicio que necesitas?</h3>
+        <p>Contáctanos y te ayudamos a encontrar el profesional ideal para tu mascota</p>
+        <a href="contact.html" class="btn">Contáctanos</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>DracoStore</strong>
+        <p class="muted">Conectamos a las mascotas con los mejores profesionales desde 2025.</p>
+        <div style="margin-top: 1rem;">
+          <a href="about.html" style="margin-right: 1rem;">Sobre nosotros</a>
+          <a href="contact.html" style="margin-right: 1rem;">Contacto</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </div>
+      <div class="text-right">
+        <p><strong>Contacto:</strong></p>
+        <p class="muted">david.moncayo@campusucc.edu.co</p>
+        <p class="muted">+57 315 854 7707</p>
+        <p class="muted">Calle 18A #12-09, Pasto, Colombia</p>
+        <p style="margin-top: 1rem;">&copy; 2025 DracoStore. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+  <script>
+    function clearServiceForm() {
+      document.getElementById("svc-name").value = "";
+      document.getElementById("svc-contact").value = "";
+      document.getElementById("svc-notes").value = "";
+      document.getElementById("svc-type").value = "";
+    }
+
+    function updateServicesCount() {
+      const countElement = document.getElementById('services-count');
+      const noServices = document.getElementById('no-services');
+      const servicesList = document.getElementById('services-list');
+      
+      if (services.length === 0) {
+        noServices.style.display = 'block';
+        servicesList.style.display = 'none';
+        countElement.textContent = '';
+      } else {
+        noServices.style.display = 'none';
+        servicesList.style.display = 'grid';
+        countElement.textContent = `${services.length} servicio${services.length !== 1 ? 's' : ''} disponible${services.length !== 1 ? 's' : ''}`;
+      }
+    }
+
+    // Sobrescribir renderServices para esta página
+    function renderServices() {
+      const list = document.getElementById("services-list");
+      if (!list) return;
+      
+      list.innerHTML = "";
+      
+      services.forEach((s, idx) => {
+        const div = document.createElement("div");
+        div.className = "service-card fade-in";
+        
+        // Determinar icono según el tipo
+        let icon = "🏪";
+        const type = s.type ? s.type.toLowerCase() : "";
+        if (type.includes("veterinar")) icon = "🏥";
+        else if (type.includes("peluquer") || type.includes("estét")) icon = "✂️";
+        else if (type.includes("hotel") || type.includes("guarde")) icon = "🏨";
+        else if (type.includes("entrenam")) icon = "🎯";
+        else if (type.includes("transport")) icon = "🚗";
+        else if (type.includes("fotograf")) icon = "📸";
+        
+        div.innerHTML = `
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <div style="font-size: 2rem;">${icon}</div>
+            <div style="flex: 1;">
+              <strong style="display: block; margin-bottom: 0.5rem;">${s.name}</strong>
+              <div class="service-type" style="color: var(--accent); font-size: 0.9rem; margin-bottom: 0.5rem;">${s.type || 'Servicio'}</div>
+              <div class="service-contact" style="margin-bottom: 0.3rem;">📱 ${s.contact}</div>
+              <div class="service-location" style="color: var(--muted);">📍 ${s.notes}</div>
+              <button class="link-like admin-only" onclick="deleteService(${idx})" style="display: none; margin-top: 1rem; color: #e74c3c;">Eliminar servicio</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+      
+      updateServicesCount();
+      
+      // Aplicar visibilidad de elementos admin
+      if (typeof adminMode !== 'undefined' && adminMode) {
+        document.querySelectorAll('.admin-only').forEach(el => {
+          el.style.display = 'inline-block';
+        });
+      }
+    }
+
+    // Inicialización específica de la página
+    document.addEventListener("DOMContentLoaded", () => {
+      updateServicesCount();
+    });
+  </script>
+</body>
+</html>

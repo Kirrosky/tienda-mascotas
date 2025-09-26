@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Productos | DracoStore</title>
+  <meta name="description" content="Catálogo completo de productos para mascotas - DracoStore. Comida, juguetes, accesorios y productos de higiene para perros, gatos y más.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/equipo.png">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <div style="font-weight:700">DracoStore</div>
+          <div class="muted" style="font-size:0.9rem">Tu tienda de mascotas</div>
+        </div>
+      </div>
+      <nav role="navigation">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="products.html" class="active">Productos</a></li>
+          <li><a href="services.html">Servicios</a></li>
+          <li><a href="about.html">Sobre nosotros</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="toggle-cart" class="link-like">Carrito (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- Barra de búsqueda -->
+    <section class="search-section" style="margin-bottom: 2rem;">
+      <div class="search-bar">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar productos..." onkeyup="handleSearch()">
+        <button class="search-button" onclick="performSearch()">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Panel de administración (oculto por defecto) -->
+    <section class="admin-panel" id="admin-panel" style="display: none;">
+      <h3>Panel de Administración de Productos</h3>
+      <p class="muted">Usa Alt+A para activar/desactivar el modo administrador</p>
+
+      <div style="margin-bottom: 2rem;">
+        <h4>Configuración de tienda</h4>
+        <button class="btn" onclick="enableStoreRename()">Cambiar nombre de tienda</button>
+      </div>
+
+      <hr>
+
+      <h4>Agregar / Editar producto</h4>
+      <div class="admin-row">
+        <input id="admin-prod-title" class="input" placeholder="Título del producto" required>
+        <input id="admin-prod-price" class="input" placeholder="Precio" type="number" min="0" step="1000" required>
+        <input id="admin-prod-cat" class="input" placeholder="Categoría" required>
+        <input id="admin-prod-img" class="input" placeholder="Ruta imagen (ej: images/producto.png)" required>
+      </div>
+      <div style="margin-top: 1rem;">
+        <textarea id="admin-prod-desc" class="input" placeholder="Descripción del producto (opcional)" rows="3"></textarea>
+      </div>
+      <div style="margin-top: 1rem;">
+        <button class="btn" onclick="saveEdit()">Guardar producto</button>
+        <button class="link-like" onclick="clearProductForm()" style="margin-left: 1rem;">Limpiar formulario</button>
+      </div>
+
+      <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(230, 126, 34, 0.1); border-radius: 8px;">
+        <h5>Consejos para imágenes:</h5>
+        <ul style="margin: 0.5rem 0; color: var(--muted); font-size: 0.9rem;">
+          <li>Usa imágenes de 400x400 píxeles para mejor calidad</li>
+          <li>Formatos recomendados: PNG, JPG</li>
+          <li>Guarda las imágenes en la carpeta 'images/'</li>
+          <li>Nombres sin espacios (ej: comida-perros.png)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+          <h1>Nuestros Productos</h1>
+          <p class="muted">Encuentra todo lo que tu mascota necesita</p>
+        </div>
+        <div id="products-count" class="muted" style="font-size: 0.9rem;"></div>
+      </div>
+
+      <div class="grid" id="products-grid">
+        <!-- Los productos se cargan dinámicamente -->
+      </div>
+
+      <div id="no-results" style="display: none; text-align: center; padding: 3rem;">
+        <h3>No se encontraron productos</h3>
+        <p class="muted">Intenta con otros términos de búsqueda</p>
+        <button class="btn" onclick="clearSearch()">Ver todos los productos</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>DracoStore</strong>
+        <p class="muted">Calidad y cuidado para tus mascotas desde 2025.</p>
+        <div style="margin-top: 1rem;">
+          <a href="about.html" style="margin-right: 1rem;">Sobre nosotros</a>
+          <a href="contact.html" style="margin-right: 1rem;">Contacto</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </div>
+      <div class="text-right">
+        <p><strong>Contacto:</strong></p>
+        <p class="muted">david.moncayo@campusucc.edu.co</p>
+        <p class="muted">+57 315 854 7707</p>
+        <p class="muted">Calle 18A #12-09, Pasto, Colombia</p>
+        <p style="margin-top: 1rem;">&copy; 2025 DracoStore. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+  <script>
+    // Funciones específicas para la página de productos
+    let searchTimeout;
+    let isSearching = false;
+
+    function handleSearch() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        performSearch();
+      }, 300);
+    }
+
+    function performSearch() {
+      const query = document.getElementById('search-input').value.trim();
+      isSearching = query.length > 0;
+      searchProducts(query);
+      updateProductsCount();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      isSearching = false;
+      renderProducts();
+      updateProductsCount();
+      document.getElementById('no-results').style.display = 'none';
+    }
+
+    function updateProductsCount() {
+      const countElement = document.getElementById('products-count');
+      const grid = document.getElementById('products-grid');
+      const productCards = grid.querySelectorAll('.product-card');
+      const noResults = document.getElementById('no-results');
+      
+      if (productCards.length === 0 && isSearching) {
+        noResults.style.display = 'block';
+        countElement.textContent = '';
+      } else {
+        noResults.style.display = 'none';
+        const total = isSearching ? productCards.length : products.length;
+        countElement.textContent = `${total} producto${total !== 1 ? 's' : ''} ${isSearching ? 'encontrado' + (total !== 1 ? 's' : '') : 'disponible' + (total !== 1 ? 's' : '')}`;
+      }
+    }
+
+    // Inicialización específica de la página
+    document.addEventListener("DOMContentLoaded", () => {
+      updateProductsCount();
+      
+      // Enfocar en la barra de búsqueda con Ctrl+F
+      document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'f') {
+          e.preventDefault();
+          document.getElementById('search-input').focus();
+        }
+      });
+    });
+
+    // Sobrescribir renderProducts para esta página
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      if (!grid) return;
+      
+      grid.innerHTML = "";
+      
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div style="text-align: center; padding: 3rem; grid-column: 1/-1;">
+            <h3>No hay productos disponibles</h3>
+            <p class="muted">Los productos aparecerán aquí cuando sean agregados</p>
+          </div>
+        `;
+        return;
+      }
+      
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card fade-in";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" onerror="this.src='images/equipo.png'">
+          <h3>${p.title}</h3>
+          <p class="price">$${p.price.toLocaleString()}</p>
+          <small class="muted">${p.category}</small>
+          ${p.description ? `<p class="product-description">${p.description}</p>` : ''}
+          <button class="btn" onclick="addToCart(${p.id})">Agregar al carrito</button>
+          <div class="admin-controls" style="margin-top: 0.5rem;">
+            <button class="link-like admin-only" onclick="editProduct(${p.id})" style="display: none;">Editar</button>
+            <button class="link-like admin-only" onclick="deleteProduct(${p.id})" style="display: none; margin-left: 0.5rem;">Eliminar</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      
+      // Aplicar visibilidad de elementos admin
+      if (typeof adminMode !== 'undefined' && adminMode) {
+        document.querySelectorAll('.admin-only').forEach(el => {
+          el.style.display = 'inline-block';
+        });
+      }
+    }
+  </script>
+</body>
+</html>
